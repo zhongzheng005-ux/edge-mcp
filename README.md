@@ -1,4 +1,4 @@
-﻿# edge-mcp — 让模型直接操作你的 Microsoft Edge
+# edge-mcp — 让模型直接操作你的 Microsoft Edge
 
 一个 MCP 服务器：模型能开标签、点按钮、填表单、读页面、看网络流量、改写响应、截图，
 操作的就是**你本机那个真实的 Edge** —— 登录态、cookie、扩展、代理设置全都在，所以
@@ -19,16 +19,29 @@ node test/live.js         # 真机测试：真拉起一个无头 Edge 跑全套�
 node test/live.js --headed  # 同上，但你能肉眼看它自己点
 ```
 
-注册进 DSH（工作区根就有管理器 CLI）：
+注册进任意 MCP 客户端（下面以 DSH 的 `dsh-mcp` 管理器为例，它不在本仓库里）：
 
 ```bash
-cd dsh-mcp
-node bin/dsh-mcp.js add --command node --arg /absolute/path/to/edge-mcp/server.js --timeout 120000
-node bin/dsh-mcp.js test edge    # 连一下，列出工具
+# 本机已装 dsh-mcp 管理器时
+node /path/to/dsh-mcp/bin/dsh-mcp.js add --command node --arg /absolute/path/to/edge-mcp/server.js --timeout 120000
+node /path/to/dsh-mcp/bin/dsh-mcp.js test edge    # 连一下，列出工具
 ```
 
-注册完**重启 DSH**（或让 MCP 客户端重连）才会加载新服务器。
-也可以手工往 DSH 的 `cordis.patch.yml`（在 DSH 配置目录的 `profiles/web/` 下）的 managed 块里加，
+没有管理器也行，任何支持 stdio MCP 的客户端（Claude Desktop、Cline、Continue…）都可以直接配：
+
+```json
+{
+  "mcpServers": {
+    "edge": {
+      "command": "node",
+      "args": ["/absolute/path/to/edge-mcp/server.js"]
+    }
+  }
+}
+```
+
+注册完**重启客户端**才会加载新服务器。
+DSH 用户也可以手工往 `cordis.patch.yml`（DSH 配置目录的 `profiles/web/` 下）的 managed 块里加，
 但那个块是 dsh-mcp 管理器生成的，手工改会在下次 `dsh-mcp` 操作时被覆盖 —— 建议走 CLI。
 
 ## 怎么用（给模型的最短路径）
@@ -50,10 +63,11 @@ node bin/dsh-mcp.js test edge    # 连一下，列出工具
 要么先完全退出 Edge，要么用独立的 `--user-data-dir`。这也是本服务默认走
 「自己 launch 一个独立 profile」的原因。
 
-## 工具（20 个）
+## 工具（21 个）
 
 | 工具 | 作用 |
 | --- | --- |
+| `browser_pick` | 浏览器选择器：返回「选 Edge 还是 Google」的问题与选项，让 Agent 弹窗让用户决定（同时装了 google-mcp 时用） |
 | `edge_browser` | connect / launch / status / quit |
 | `edge_tabs` | list / open / switch / close / activate |
 | `edge_goto` | goto（自动补 https://）/ back / forward / reload（可强刷） |
@@ -108,7 +122,7 @@ node bin/dsh-mcp.js test edge    # 连一下，列出工具
 ```
 edge-mcp/
   server.js            MCP 入口（stdio，工具调度与结果格式化）
-  src/tools.js         20 个工具的定义（描述 / schema / handler）
+  src/tools.js         21 个工具的定义（描述 / schema / handler）
   src/lib/cdp.js       CDP 客户端（原生 WebSocket，按 id 派发响应与事件）
   src/lib/browser.js   浏览器与标签会话（attach、事件缓存、Fetch 拦截）
   src/lib/env.js       端口探测、Edge 定位、launch 参数

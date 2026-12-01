@@ -54,6 +54,7 @@ const stubCtx = {
 const TOOLS = buildTools(stubCtx)
 
 const EXPECTED_TOOLS = [
+  'browser_pick',
   'edge_browser',
   'edge_tabs',
   'edge_goto',
@@ -76,7 +77,7 @@ const EXPECTED_TOOLS = [
   'edge_cdp',
 ]
 
-await test('工具名齐全（20 个）', () => {
+await test('工具名齐全（21 个）', () => {
   const names = Object.keys(TOOLS)
   assert.equal(names.length, EXPECTED_TOOLS.length, `实际 ${names.length} 个：${names.join(', ')}`)
   for (const name of EXPECTED_TOOLS) assert.ok(names.includes(name), `缺工具 ${name}`)
@@ -173,7 +174,7 @@ try {
     assert.ok(String(response.result.instructions).includes('edge_read'), 'instructions 没提流程')
   })
 
-  await test('tools/list 返回 20 个工具且可序列化', async () => {
+  await test('tools/list 返回 21 个工具且可序列化', async () => {
     const response = await client.listTools()
     const tools = response.result.tools
     assert.equal(tools.length, EXPECTED_TOOLS.length)
