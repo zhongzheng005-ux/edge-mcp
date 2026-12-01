@@ -1,0 +1,20 @@
+{
+  "name": "dsh-edge-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Microsoft Edge MCP server over the Chrome DevTools Protocol — tabs, navigation, DOM, input, screenshots, network and storage, for DeepSeek Harness.",
+  "type": "module",
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "test": "node test/unit.test.js",
+    "selftest": "node test/selftest.js",
+    "live": "node test/live.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0"
+  }
+}
