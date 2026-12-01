@@ -7,6 +7,26 @@
 零第三方依赖：只用 Node 内置的 `WebSocket`/`fetch` 直连 Chrome DevTools Protocol（CDP），
 唯一的 npm 依赖是 `@modelcontextprotocol/sdk`。拷到别的机器上 `node server.js` 就能跑。
 
+## 下载 / 安装
+
+两种方式任选其一：
+
+```bash
+# 1. Git clone（推荐，方便后续更新）
+git clone https://github.com/zhongzheng005-ux/edge-mcp.git
+cd edge-mcp
+npm install
+```
+
+不想装 Git 就直接下 ZIP：打开 [edge-mcp 仓库](https://github.com/zhongzheng005-ux/edge-mcp)，
+点右上角绿色 **Code** → **Download ZIP**；也可直接访问 ZIP 直链：
+
+```
+https://github.com/zhongzheng005-ux/edge-mcp/archive/refs/heads/main.zip
+```
+
+解压后进入目录执行 `npm install` 即可，运行需要 Node.js 18+。
+
 ## 快速开始
 
 ```bash
